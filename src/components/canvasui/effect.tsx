@@ -23,7 +23,7 @@ interface EffectProps {
 }
 
 /**
- * Gate for every Canvas UI effect. Handles the three ways the raw components
+ * Gate for every Canvas UI effect. Handles the four ways the raw components
  * misbehave outside a fixed-size demo box:
  *
  * 1. They build a WebGL context and paint an absolutely-positioned output
@@ -43,6 +43,11 @@ interface EffectProps {
  *    GPU drops the WebGL context. The components dispatch `canvasui:fail`
  *    when a draw throws; on that or `webglcontextlost` the section falls back
  *    to plain DOM for the rest of the visit.
+ *
+ * 4. Their destroy() frees GL objects but never the context itself, which
+ *    lingers until the canvas is garbage-collected. Chrome keeps about 16
+ *    live and drops the oldest past that, which can be one still on screen,
+ *    so the gate releases it as soon as the effect unmounts.
  */
 export function Effect({ effect: Component, children, className, lazy = false }: EffectProps) {
 	const supported = useCanvasSupport();
@@ -65,6 +70,25 @@ export function Effect({ effect: Component, children, className, lazy = false }:
 		return () => {
 			el.removeEventListener("canvasui:fail", fail);
 			el.removeEventListener("webglcontextlost", fail, true);
+		};
+	}, [active, ref]);
+
+	useEffect(() => {
+		const el = ref.current;
+		if (!active || !el) return;
+		// Collect now: by cleanup time React has already removed them from the DOM.
+		// Output canvases only; the layoutsubtree source canvas holds a 2D context.
+		const canvases = Array.from(
+			el.querySelectorAll<HTMLCanvasElement>("canvas:not([layoutsubtree])")
+		);
+		return () => {
+			for (const canvas of canvases) {
+				// Still attached means the effect is only re-running (Strict Mode,
+				// Fast Refresh) and the component keeps this canvas. A lost context
+				// can't be reused, so leave it alone.
+				if (canvas.isConnected) continue;
+				canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+			}
 		};
 	}, [active, ref]);
 
