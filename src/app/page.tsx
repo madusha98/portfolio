@@ -14,7 +14,8 @@ import { Ripple } from "@/components/canvasui/Ripple";
 /**
  * Each section runs a different Canvas UI effect, mounted only while on screen
  * and only where HTML-in-Canvas exists. Everywhere else the sections render as
- * plain DOM. The full set of effects lives in src/components/canvasui.
+ * plain DOM. Other effects can be added from the @canvas-ui registry in
+ * components.json.
  */
 export default function Home() {
 	return (
