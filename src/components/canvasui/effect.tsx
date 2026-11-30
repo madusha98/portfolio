@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, CSSProperties, ReactNode } from "react";
+import { useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useCanvasSupport } from "./use-canvas-support";
 import { useIntersectionObserver } from "@/hooks/use-intersection-observer";
@@ -23,7 +23,7 @@ interface EffectProps {
 }
 
 /**
- * Gate for every Canvas UI effect. Handles the two ways the raw components
+ * Gate for every Canvas UI effect. Handles the three ways the raw components
  * misbehave outside a fixed-size demo box:
  *
  * 1. They build a WebGL context and paint an absolutely-positioned output
@@ -36,6 +36,13 @@ interface EffectProps {
  *    auto-height container collapses to zero. The invisible spacer below
  *    re-establishes the natural height; `visibility: hidden` keeps it out of
  *    the tab order and the accessibility tree.
+ *
+ * 3. If drawing fails, the children stay unpainted inside the source canvas
+ *    and the effect shows a blank box. That happens when the HTML-in-Canvas
+ *    API changes under us (Chrome 158 renamed the opt-in attributes) or the
+ *    GPU drops the WebGL context. The components dispatch `canvasui:fail`
+ *    when a draw throws; on that or `webglcontextlost` the section falls back
+ *    to plain DOM for the rest of the visit.
  */
 export function Effect({ effect: Component, children, className, lazy = false }: EffectProps) {
 	const supported = useCanvasSupport();
@@ -45,7 +52,21 @@ export function Effect({ effect: Component, children, className, lazy = false }:
 		rootMargin: "200px",
 	});
 
-	const active = supported && (!lazy || isIntersecting);
+	const [broken, setBroken] = useState(false);
+	const active = supported && !broken && (!lazy || isIntersecting);
+
+	useEffect(() => {
+		const el = ref.current;
+		if (!active || !el) return;
+		const fail = () => setBroken(true);
+		el.addEventListener("canvasui:fail", fail);
+		// webglcontextlost doesn't bubble, so listen in the capture phase.
+		el.addEventListener("webglcontextlost", fail, true);
+		return () => {
+			el.removeEventListener("canvasui:fail", fail);
+			el.removeEventListener("webglcontextlost", fail, true);
+		};
+	}, [active, ref]);
 
 	if (!active) {
 		return (

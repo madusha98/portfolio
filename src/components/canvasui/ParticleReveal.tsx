@@ -252,7 +252,10 @@ export function createParticleReveal(
         sourceCtx!.drawElementImage!(content, 0, 0);
         contentDirty = true;
         wake();
-      } catch {}
+      } catch {
+        // Tell the <Effect> gate to fall back to plain DOM instead of showing a blank texture.
+        source.dispatchEvent(new Event("canvasui:fail", { bubbles: true }));
+      }
     };
   }
 
@@ -575,6 +578,7 @@ export function ParticleReveal({
         ref={sourceRef}
         // @ts-expect-error experimental html-in-canvas attribute
         layoutsubtree="true"
+        content="drawable"
         suppressHydrationWarning
         style={
           native
@@ -585,6 +589,8 @@ export function ParticleReveal({
         {native ? (
           <div
             ref={contentRef}
+            // @ts-expect-error experimental html-in-canvas attribute
+            drawable=""
             style={{
               position: "relative",
               width: "100%",

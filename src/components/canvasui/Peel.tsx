@@ -339,7 +339,10 @@ export function createPeel(
       sourceCtx!.reset();
       hasTexture = true;
       wake();
-    } catch {}
+    } catch {
+      // Tell the <Effect> gate to fall back to plain DOM instead of showing a blank texture.
+      source.dispatchEvent(new Event("canvasui:fail", { bubbles: true }));
+    }
   };
 
   function syncCanvasSize() {
@@ -703,6 +706,7 @@ export function Peel({
         ref={sourceRef}
         // @ts-expect-error experimental html-in-canvas attribute
         layoutsubtree="true"
+        content="drawable"
         suppressHydrationWarning
         style={
           native
@@ -719,6 +723,8 @@ export function Peel({
         {native ? (
           <div
             ref={contentRef}
+            // @ts-expect-error experimental html-in-canvas attribute
+            drawable=""
             style={{
               position: "relative",
               width: "100%",
