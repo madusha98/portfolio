@@ -23,8 +23,11 @@ function probe(): boolean {
  * page effect renders through. Server snapshot is `false` so SSR matches the
  * un-enhanced first paint and we don't trip a hydration mismatch.
  *
- * As of Chrome 148-150 this is origin-trial / flag gated
- * (chrome://flags/#canvas-draw-element). Firefox and Safari have not shipped it.
+ * Chrome 148-150 gated it behind an origin trial / flag
+ * (chrome://flags/#canvas-draw-element) with the `layoutsubtree` opt-in.
+ * Chrome 158 enables it by default and requires `content="drawable"` on the
+ * canvas and `drawable` on the drawn element instead; the components set both.
+ * Firefox and Safari have not shipped it.
  */
 export function useCanvasSupport(): boolean {
 	return useSyncExternalStore(noopSubscribe, probe, () => false);

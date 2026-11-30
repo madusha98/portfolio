@@ -357,7 +357,10 @@ export function createLiquid(
         sourceCtx!.drawElementImage!(content, 0, 0);
         contentDirty = true;
         wake();
-      } catch {}
+      } catch {
+        // Tell the <Effect> gate to fall back to plain DOM instead of showing a blank texture.
+        source.dispatchEvent(new Event("canvasui:fail", { bubbles: true }));
+      }
     };
   }
 
@@ -963,6 +966,7 @@ export function Liquid({
         ref={sourceRef}
         // @ts-expect-error experimental html-in-canvas attribute
         layoutsubtree="true"
+        content="drawable"
         suppressHydrationWarning
         style={
           native
@@ -973,6 +977,8 @@ export function Liquid({
         {native ? (
           <div
             ref={contentRef}
+            // @ts-expect-error experimental html-in-canvas attribute
+            drawable=""
             style={{
               position: "relative",
               width: "100%",
