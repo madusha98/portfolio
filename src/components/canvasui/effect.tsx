@@ -17,7 +17,7 @@ interface EffectProps {
 	className?: string;
 	/**
 	 * Only mount the effect while it is on screen. Browsers cap live WebGL
-	 * contexts (~16 in Chrome); the /effects gallery alone declares 22.
+	 * contexts (~16 in Chrome), and every mounted effect holds one.
 	 */
 	lazy?: boolean;
 }
