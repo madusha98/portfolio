@@ -1,6 +1,49 @@
 import type { MDXComponents } from "mdx/types";
+import { AppVsGuide, MoneyFlow, RateFloor } from "./sri-lanka-tourism-figures";
+
+/**
+ * Photo with an optional caption. Pass width/height so the page doesn't shift
+ * as it loads, and `eager` for an image visible on first paint.
+ */
+function Figure({
+	src,
+	alt,
+	caption,
+	width,
+	height,
+	eager = false,
+}: {
+	src: string;
+	alt: string;
+	caption?: string;
+	width: number;
+	height: number;
+	eager?: boolean;
+}) {
+	return (
+		<figure className="my-8">
+			{/* Plain <img>: the Cloudinary URL already requests a sized, auto-format image. */}
+			{/* eslint-disable-next-line @next/next/no-img-element */}
+			<img
+				src={src}
+				alt={alt}
+				width={width}
+				height={height}
+				loading={eager ? "eager" : "lazy"}
+				className="h-auto w-full border border-border"
+			/>
+			{caption && (
+				<figcaption className="mt-2 font-mono text-xs text-muted-foreground">{caption}</figcaption>
+			)}
+		</figure>
+	);
+}
 
 export const mdxComponents: MDXComponents = {
+	Figure,
+	RateFloor,
+	MoneyFlow,
+	AppVsGuide,
 	h1: (props) => (
 		<h1
 			className="font-mono text-3xl font-bold mt-10 mb-4 text-foreground"
