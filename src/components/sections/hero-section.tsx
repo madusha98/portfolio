@@ -67,6 +67,9 @@ export function HeroSection() {
 						>
 							View work
 						</Button>
+						<Button asChild variant="outline" size="lg" className="key rounded-none font-mono">
+							<a href="/play/index.html">Visit the zen garden</a>
+						</Button>
 					</motion.div>
 
 					<motion.dl
