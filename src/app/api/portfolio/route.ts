@@ -6,13 +6,14 @@ import { getAllPosts } from "@/lib/blog";
 export const dynamic = "force-static";
 
 export function GET() {
-	const posts = getAllPosts().map(({ slug, title, date, excerpt, tags, readingTime }) => ({
+	const posts = getAllPosts().map(({ slug, title, date, excerpt, tags, readingTime, content }) => ({
 		slug,
 		title,
 		date,
 		excerpt,
 		tags,
 		readingTime,
+		content,
 	}));
 
 	return Response.json({ cv, projects, posts });

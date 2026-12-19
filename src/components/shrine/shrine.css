@@ -1,0 +1,437 @@
+body:has(.shrine) {
+  overflow: hidden;
+}
+body:has(.shrine) > :is(header, footer) {
+  display: none;
+}
+.shrine {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #101c21;
+  color: #fff8eb;
+  isolation: isolate;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+.shrine canvas,
+.shrine .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+  z-index: -2;
+}
+.shrine .shade {
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    #020c15a1,
+    transparent 20%,
+    transparent 77%,
+    #03090980
+  );
+}
+.shrine.arrival .shade {
+  background:
+    linear-gradient(90deg, #041014db, transparent 63%),
+    linear-gradient(#030b116b, transparent 23%, transparent 75%, #030b114d);
+}
+.shrine button,
+.shrine a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: inherit;
+  text-decoration: none;
+  transition:
+    opacity 0.2s,
+    background 0.2s;
+}
+.shrine :disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.shrine :is(button, a):hover {
+  opacity: 0.8;
+}
+.shrine .topline,
+.shrine .topline > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.shrine .topline {
+  padding: clamp(20px, 4vh, 54px) 4.5%;
+  text-shadow: 0 1px 6px #000;
+}
+.shrine .topline button:last-child {
+  padding: 10px 17px;
+  border-radius: 30px;
+  background: #121a1c70;
+  border: 1px solid #ffffff52;
+  backdrop-filter: blur(12px);
+}
+.shrine .signature span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 44px;
+  background: #a4311c;
+  border: 1px solid #ef9c74;
+  outline: 1px solid #a4311c;
+  outline-offset: 2px;
+  font: 24px Georgia;
+  letter-spacing: -3px;
+  padding-right: 3px;
+}
+.shrine .signature b,
+.shrine .walkHelp b {
+  display: none;
+}
+.shrine.walking .signature b {
+  display: block;
+  font: 20px Georgia;
+  margin-left: 9px;
+}
+.shrine .title {
+  position: absolute;
+  left: 7%;
+  top: 51%;
+  transform: translateY(-44%);
+}
+.shrine .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font:
+    500 11px var(--font-geist-sans),
+    sans-serif;
+  letter-spacing: 0.19em;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.shrine .eyebrow i {
+  height: 1px;
+  width: 28px;
+  background: #ddad77;
+}
+.shrine h1,
+.shrine h2 {
+  font:
+    400 clamp(70px, min(8vw, 14vh), 160px) / 0.94 Georgia,
+    serif;
+  letter-spacing: -0.055em;
+  margin: 25px 0 44px;
+}
+.shrine .enter,
+.shrine .engage {
+  background: #fff5e4;
+  color: #18201c;
+  border-radius: 40px;
+  gap: 22px;
+  padding: 16px 25px;
+  font-weight: 500;
+  font-size: 15px;
+}
+.shrine .walkHelp,
+.shrine .engage,
+.shrine .reticle {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 13px;
+  text-shadow: 0 1px 5px black;
+}
+.shrine .walkHelp {
+  pointer-events: none;
+}
+.shrine .engage {
+  bottom: 16%;
+  text-shadow: none;
+  font-size: 16px;
+  gap: 12px;
+}
+.shrine kbd {
+  border: 1px solid #0004;
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.shrine .reticle {
+  bottom: 50%;
+  height: 5px;
+  width: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px black;
+  pointer-events: none;
+}
+.shrine dialog {
+  margin: auto;
+  background: #122022ef;
+  backdrop-filter: blur(24px);
+  border: 1px solid #ffffff30;
+  color: inherit;
+  padding: 46px 34px 32px;
+  width: min(450px, 92%);
+  border-radius: 14px;
+}
+.shrine dialog::backdrop {
+  background: #020d1266;
+}
+.shrine .close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  padding: 8px;
+}
+.shrine h2 {
+  font-size: 44px;
+  margin: 18px 0 28px;
+}
+.shrine p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 16px 0;
+}
+.shrine .row {
+  width: 100%;
+  padding: 16px 0;
+  border-top: 1px solid #ffffff30;
+  text-align: left;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+.shrine .row svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 18px;
+}
+@media (pointer: coarse), (max-width: 700px) {
+  .shrine .walkHelp span,
+  .shrine kbd,
+  .shrine.walking .signature b {
+    display: none;
+  }
+  .shrine .walkHelp b {
+    display: block;
+    font-weight: 400;
+  }
+  .shrine .stick {
+    position: absolute;
+    bottom: 8%;
+    left: 6%;
+    width: 108px;
+    height: 108px;
+    border: 1px solid #fff7;
+    border-radius: 50%;
+    background: #0003;
+    touch-action: none;
+    display: grid;
+    place-items: center;
+  }
+  .shrine .stick i {
+    height: 44px;
+    width: 44px;
+    background: #fff9;
+    border-radius: 50%;
+    transform: var(--stick, none);
+    pointer-events: none;
+  }
+  .shrine .engage {
+    left: auto;
+    right: 6%;
+    transform: none;
+    bottom: 11%;
+    padding: 13px 16px;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  .shrine .title {
+    bottom: 8%;
+    top: auto;
+    transform: none;
+  }
+  .shrine h1 {
+    font-size: min(17vw, 10vh);
+    margin: 16px 0 23px;
+  }
+  .shrine .eyebrow {
+    font-size: 9px;
+    gap: 9px;
+  }
+  .shrine.arrival .shade {
+    background: linear-gradient(
+      #0610149e,
+      transparent 26%,
+      transparent 43%,
+      #031015db 95%
+    );
+  }
+  .shrine .topline > div {
+    gap: 16px;
+  }
+}
+.shrine .readingHead,
+.shrine .readingControls,
+.shrine .quest,
+.shrine .toast,
+.shrine .shutter {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff5df;
+  font-size: 14px;
+}
+.shrine .readingHead {
+  top: 3%;
+  left: 4%;
+  right: 4%;
+  justify-content: space-between;
+  text-shadow: 0 1px 6px #000;
+}
+.shrine .readingControls,
+.shrine .quest,
+.shrine .toast {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.shrine .readingControls {
+  bottom: 4%;
+  gap: 14px;
+}
+.shrine .readingHead button,
+.shrine .readingControls button,
+.shrine .shutter,
+.shrine .toast,
+.shrine .quest {
+  border: 1px solid #fff4;
+  border-radius: 36px;
+  padding: 11px 17px;
+  backdrop-filter: blur(14px);
+  background: #0a1417c9;
+}
+.shrine .readingControls .use {
+  background: #fff0d9;
+  color: #231913;
+  min-height: 48px;
+  justify-content: center;
+  min-width: 144px;
+}
+.shrine .quest {
+  top: 13%;
+  font-size: 12px;
+  padding: 7px 15px;
+  pointer-events: none;
+}
+.shrine .shutter {
+  right: 4%;
+  bottom: 5%;
+}
+.shrine .toast {
+  bottom: 30%;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .shrine .shutter {
+    bottom: 21%;
+  }
+  .shrine .readingHead {
+    font-size: 12px;
+  }
+  .shrine .readingHead button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .shrine .quest {
+    top: 12%;
+  }
+}
+@media (max-width: 480px) {
+  .shrine .readingControls {
+    gap: 6px;
+  }
+  .shrine .readingControls button {
+    padding: 11px 12px;
+  }
+  .shrine .readingControls .use {
+    min-width: 102px;
+  }
+}
+.shrine.entering .title,
+.shrine.entering .shade,
+.shrine.entering .topline {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.62s ease-in-out;
+}
+.shrine.entering .shade {
+  transition-duration: 1.6s;
+}
+.shrine.walking
+  :is(.topline, .shade, .quest, .stick, .walkHelp, .reticle, .shutter) {
+  animation: shrine-reveal 0.65s ease both;
+}
+@keyframes shrine-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.shrine .sound {
+  justify-content: center;
+  min-width: 34px;
+  min-height: 40px;
+  filter: drop-shadow(0 1px 3px #081615);
+}
+.shrine .ambience {
+  border-block: 1px solid #fff3;
+  padding: 16px 0;
+  font-size: 14px;
+}
+.shrine .ambience label,
+.shrine .ambience div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.shrine .ambience input {
+  width: 58%;
+  accent-color: #f0ba7d;
+}
+.shrine .ambience button {
+  padding: 9px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.shrine .ambience button[aria-pressed="true"] {
+  background: #ffe4be;
+  color: #3a241b;
+}
+.shrine .ambience div {
+  margin: 13px 0 7px;
+  flex-wrap: wrap;
+}
+.shrine .ambience small {
+  color: #d6cebf;
+}
+@media (max-width: 480px) {
+  .shrine .topline,
+  .shrine .topline > div {
+    gap: 8px;
+  }
+  .shrine dialog {
+    padding-inline: 20px;
+  }
+}

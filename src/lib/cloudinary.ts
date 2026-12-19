@@ -69,6 +69,9 @@ function extractExifSettings(imageInfo: Record<string, unknown>): {
 }
 
 export async function fetchAllPhotos(): Promise<GalleryGroup[]> {
+	// The shrine and local previews can run without the optional photo feed.
+	if (!process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME) return [];
+
 	let allResources: Record<string, unknown>[] = [];
 	let nextCursor: string | undefined;
 

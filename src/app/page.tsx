@@ -1,3 +1,4 @@
+import Shrine from "@/components/shrine/shrine";
 import { HeroSection } from "@/components/sections/hero-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
@@ -19,7 +20,7 @@ import { Ripple } from "@/components/canvasui/Ripple";
  */
 export default function Home() {
 	return (
-		<>
+		<Shrine>
 			<HeroSection />
 			<Effect effect={Clouds} lazy>
 				<AboutSection />
@@ -36,6 +37,6 @@ export default function Home() {
 			<Effect effect={Ripple} lazy>
 				<ContactSection />
 			</Effect>
-		</>
+		</Shrine>
 	);
 }

@@ -57,8 +57,7 @@ export function PhotoGallery({ groups }: PhotoGalleryProps) {
 
 				{groups.length === 0 && (
 					<p className="font-mono text-sm text-muted-foreground">
-						<span className="text-accent">&gt;</span> No photos found. Upload images to
-						the <span className="text-accent">photography/</span> folder in Cloudinary.
+						<span className="text-accent">&gt;</span> The gallery is currently unavailable.
 					</p>
 				)}
 
